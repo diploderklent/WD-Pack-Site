@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WD-Team Modpack Site</title>
+    
+    <!-- Подключение шрифтов Google -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@300;400;700&family=Pacifico&display=swap" rel="stylesheet">
+
+    <style>
+        /* Сброс стилей */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #1a1a1a;
+            color: white;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            font-family: 'Comfortaa', cursive; /* Основной шрифт */
+        }
+
+        /* Верхняя часть (Баннер) */
+        .header-banner {
+            position: relative;
+            width: 100%;
+            height: 400px;
+            /* Вставьте сюда ссылку на вашу фоновую картинку */
+            background-image: url('https://i.imgur.com/your-image-url.jpg'); 
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Затемнение фона */
+        .header-banner::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+        }
+
+        /* Главный заголовок (Лого) */
+        .main-title {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            font-family: 'Pacifico', cursive; /* Шрифт Pacifico */
+            font-size: 80px;
+            line-height: 1.1;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.9);
+            color: #ffffff;
+        }
+
+        /* Нижняя часть с карточками */
+        .links-section {
+            flex: 1;
+            padding: 60px 20px;
+            background-color: #2b2b2b;
+            background-image: url('https://www.transparenttextures.com/patterns/dark-matter.png');
+            background-blend-mode: overlay;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* Контейнер для карточек */
+        .cards-container {
+            width: 100%;
+            max-width: 800px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        /* Стиль карточки */
+        .card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .card:hover {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+        }
+
+        /* Заголовок карточки (видимая часть) */
+        .card-header {
+            padding: 20px 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 20px;
+            font-weight: 700;
+            color: #e0e0e0;
+            letter-spacing: 0.5px;
+        }
+
+        /* Иконка стрелочки */
+        .arrow-icon {
+            transition: transform 0.4s ease;
+            font-size: 14px;
+            opacity: 0.6;
+        }
+
+        /* Скрытая часть с кнопкой */
+        .card-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            background: rgba(0, 0, 0, 0.2);
+        }
+
+        /* Внутренний контент карточки */
+        .card-inner {
+            padding: 0 25px 25px 25px;
+            opacity: 0;
+            transform: translateY(-10px);
+            transition: all 0.4s ease 0.1s;
+        }
+
+        /* Описание (вы можете менять текст) */
+        .card-description {
+            font-size: 14px;
+            color: #a0a0a0;
+            margin-bottom: 20px;
+            line-height: 1.5;
+            font-weight: 300;
+        }
+
+        /* Кнопка "Скачать" */
+        .download-btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 700;
+            font-family: 'Comfortaa', cursive;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(118, 75, 162, 0.4);
+        }
+
+        .download-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 20px rgba(118, 75, 162, 0.6);
+        }
+
+        /* Класс активной карточки (когда открыта) */
+        .card.active .card-header {
+            color: #ffffff;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .card.active .arrow-icon {
+            transform: rotate(180deg);
+        }
+
+        .card.active .card-content {
+            max-height: 300px; /* Достаточно для контента */
+        }
+
+        .card.active .card-inner {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Текст "Coming soon..." */
+        .coming-soon {
+            margin-top: 50px;
+            text-align: center;
+            font-size: 16px;
+            color: #ffffff;
+            font-weight: 300;
+            opacity: 0.7;
+            letter-spacing: 2px;
+        }
+
+        /* Адаптивность */
+        @media (max-width: 768px) {
+            .main-title {
+                font-size: 50px;
+            }
+            .header-banner {
+                height: 250px;
+            }
+            .card-header {
+                font-size: 18px;
+                padding: 15px 20px;
+            }
+            .card-inner {
+                padding: 0 20px 20px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Верхний баннер -->
+    <header class="header-banner">
+        <h1 class="main-title">
+            WD-Team<br>Modpack
+        </h1>
+    </header>
+
+    <!-- Секция с карточками -->
+    <section class="links-section">
+        <div class="cards-container">
+            
+            <!-- Карточка 1: SM Pack -->
+            <div class="card" onclick="toggleCard(this)">
+                <div class="card-header">
+                    <span>SM Pack</span>
+                    <span class="arrow-icon">▼</span>
+                </div>
+                <div class="card-content">
+                    <div class="card-inner">
+                        <!-- Ваше описание -->
+                        <p class="card-description">
+                            Здесь вы можете написать описание для сборки SM Pack. Например: версия, моды, требования и т.д.
+                        </p>
+                        <!-- Ссылка на Google Диск (замените # на вашу ссылку) -->
+                        <a href="#" class="download-btn" target="_blank" onclick="event.stopPropagation()">Скачать</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Карточка 2: Shine 3.0 -->
+            <div class="card" onclick="toggleCard(this)">
+                <div class="card-header">
+                    <span>Shine 3.0</span>
+                    <span class="arrow-icon">▼</span>
+                </div>
+                <div class="card-content">
+                    <div class="card-inner">
+                        <!-- Ваше описание -->
+                        <p class="card-description">
+                            Описание для сборки Shine 3.0. Напишите здесь всё, что нужно знать пользователю перед скачиванием.
+                        </p>
+                        <!-- Ссылка на Google Диск (замените # на вашу ссылку) -->
+                        <a href="#" class="download-btn" target="_blank" onclick="event.stopPropagation()">Скачать</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Карточка 3: AeroCraft: Reborn -->
+            <div class="card" onclick="toggleCard(this)">
+                <div class="card-header">
+                    <span>AeroCraft: Reborn</span>
+                    <span class="arrow-icon">▼</span>
+                </div>
+                <div class="card-content">
+                    <div class="card-inner">
+                        <!-- Ваше описание -->
+                        <p class="card-description">
+                            Описание для сборки AeroCraft: Reborn. Укажите особенности этой сборки.
+                        </p>
+                        <!-- Ссылка на Google Диск (замените # на вашу ссылку) -->
+                        <a href="#" class="download-btn" target="_blank" onclick="event.stopPropagation()">Скачать</a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="coming-soon">
+            Coming soon...
+        </div>
+    </section>
+
+    <!-- JavaScript для работы анимации -->
+    <script>
+        function toggleCard(cardElement) {
+            // Если нужно, чтобы открывалась только одна карточка - раскомментируйте код ниже
+            /*
+            const allCards = document.querySelectorAll('.card');
+            allCards.forEach(c => {
+                if (c !== cardElement) {
+                    c.classList.remove('active');
+                }
+            });
+            */
+
+            // Переключение класса active для текущей карточки
+            cardElement.classList.toggle('active');
+        }
+    </script>
+</body>
+</html>
